@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="dark selection:bg-cyan-500/30 selection:text-cyan-200">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RDTools | THE ULTIMATE WEAPON</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { bg: '#030305', surface: '#09090b', border: '#27272a' },
+                        brand: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' }
+                    },
+                    animation: {
+                        'blob': 'blob 15s infinite alternate',
+                        'blob-reverse': 'blob-reverse 20s infinite alternate',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards'
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(100px, -100px) scale(1.2)' },
+                            '100%': { transform: 'translate(-50px, 50px) scale(0.8)' }
+                        },
+                        'blob-reverse': {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(-100px, 100px) scale(1.3)' },
+                            '100%': { transform: 'translate(50px, -50px) scale(0.9)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #000; }
+        
+        /* Premium Frosted Glass Panels */
+        .glass-panel {
+            background: rgba(10, 10, 15, 0.4);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dynamic Spotlight Cards */
+        #toolsGrid:hover > .tool-card::after { opacity: 1; }
+        
+        .tool-card {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.15);
+        }
+
+        .tool-card:hover::before { opacity: 1; }
+        
+        /* The glowing border effect */
+        .tool-card::before,
+        .tool-card::after {
+            content: "";
+            border-radius: inherit;
+            position: absolute;
+            top: 0; left: 0; height: 100%; w: 100%;
+            opacity: 0;
+            transition: opacity 500ms;
+            pointer-events: none;
+        }
+
+        .tool-card::before {
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.1), transparent 40%);
+            z-index: 3;
+        }
+
+        .tool-card::after {  
+            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(34, 211, 238, 0.5), transparent 40%);
+            z-index: 1;
+            top: -1px; left: -1px; height: calc(100% + 2px); width: calc(100% + 2px);
+        }
+
+        .tool-card > .card-content {
+            background-color: rgba(10, 10, 14, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: inherit;
+            position: absolute;
+            inset: 1px;
+            z-index: 2;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Typography Text Gradients */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Active Tab Styling */
+        .active-tab {
+            background: rgba(255,255,255,0.1);
+            color: #fff !important;
+            border-color: rgba(255,255,255,0.2);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body class="text-zinc-100 min-h-screen flex flex-col md:flex-row overflow-x-hidden relative font-sans">
+
+    <div class="fixed inset-0 z-[-1] bg-[#030305] overflow-hidden pointer-events-none">
+        <div class="absolute -top-[20%] -left-[10%] w-[70vw] h-[70vw] rounded-full bg-cyan-600/30 mix-blend-screen filter blur-[120px] animate-blob"></div>
+        <div class="absolute top-[10%] -right-[20%] w-[60vw] h-[60vw] rounded-full bg-purple-600/20 mix-blend-screen filter blur-[150px] animate-blob-reverse animation-delay-2000"></div>
+        <div class="absolute -bottom-[30%] left-[20%] w-[80vw] h-[80vw] rounded-full bg-blue-700/20 mix-blend-screen filter blur-[130px] animate-blob animation-delay-4000"></div>
+        <div class="absolute inset-0 backdrop-blur-[80px] bg-black/40"></div>
+        <div class="absolute inset-0 opacity-[0.04] mix-blend-overlay" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');"></div>
+    </div>
+
+    <header class="md:hidden glass-panel p-4 sticky top-0 z-50 flex justify-between items-center border-b border-white/5">
+        <h1 class="text-xl font-black tracking-tighter">RD<span class="text-cyan-400">Tools</span></h1>
+        <button id="mobileMenuBtn" class="text-2xl text-zinc-400 focus:outline-none"><i class="fa-solid fa-bars-staggered"></i></button>
+    </header>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 glass-panel border-r border-white/10 transform -translate-x-full md:translate-x-0 transition-transform duration-500 cubic-bezier(0.4, 0, 0.2, 1) flex flex-col shadow-2xl">
+        <div class="p-8">
+            <div class="flex items-center space-x-3 mb-12">
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white shadow-[0_0_20px_rgba(34,211,238,0.4)]">
+                    <i class="fa-solid fa-bolt text-sm"></i>
+                </div>
+                <h1 class="text-2xl font-black tracking-tighter text-white">RD<span class="text-zinc-500">Tools</span></h1>
+            </div>
+
+            <nav class="space-y-2" id="navContainer">
+                <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest ml-3 mb-4">Database</p>
+                </nav>
+        </div>
+
+        <div class="mt-auto p-6 border-t border-white/5">
+            <div class="w-full flex items-center justify-center space-x-2 px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-sm font-semibold text-zinc-400">
+                <span class="relative flex h-2 w-2 mr-1">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                </span>
+                System Online
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-grow md:ml-72 flex flex-col min-h-screen relative z-10">
+        
+        <div class="sticky top-0 z-30 glass-panel px-6 py-4 border-b border-white/5">
+            <div class="max-w-6xl mx-auto flex items-center">
+                <div class="relative flex-grow max-w-2xl group">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-cyan-400 transition-colors"></i>
+                    <input type="text" id="searchInput" placeholder="Search the arsenal..." 
+                        class="w-full bg-black/20 border border-white/10 rounded-full py-2.5 pl-12 pr-16 focus:outline-none focus:ring-1 focus:ring-cyan-500/50 focus:border-cyan-500/50 transition-all text-sm placeholder-zinc-500 text-white shadow-inner">
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center space-x-1">
+                        <kbd class="hidden sm:inline-block px-2 py-0.5 text-[10px] font-mono bg-white/10 border border-white/20 rounded text-zinc-400 shadow-sm">/</kbd>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-6 pt-24 pb-16 text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-400 text-xs font-bold uppercase tracking-widest mb-8 backdrop-blur-md shadow-[0_0_15px_rgba(6,182,212,0.2)]">
+                <i class="fa-solid fa-sparkles"></i> <span>Max Power Engaged</span>
+            </div>
+            <h2 class="text-5xl md:text-7xl font-black mb-6 tracking-tighter drop-shadow-2xl">
+                THE <br />
+                <span class="text-gradient bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 uppercase">Ultimate Weapon</span>
+            </h2>
+            <p class="text-zinc-400 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
+                The definitive, stacked directory of elite digital tools. Forged for developers, designers, and creators.
+            </p>
+        </div>
+
+        <div class="px-6 pb-24 max-w-7xl mx-auto w-full flex-grow">
+            <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                </div>
+
+            <div id="emptyState" class="hidden py-32 text-center flex flex-col items-center">
+                <div class="w-20 h-20 rounded-3xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 shadow-xl backdrop-blur-md">
+                    <i class="fa-solid fa-ghost text-3xl text-zinc-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-zinc-200">No tools found</h3>
+                <p class="text-zinc-500 text-sm mt-2">The arsenal is vast, but it doesn't have everything.</p>
+            </div>
+        </div>
+        
+        <footer class="mt-auto py-8 text-center text-xs font-bold text-zinc-600 uppercase tracking-widest border-t border-white/5 glass-panel">
+            Crafted for RDTools &bull; Execute with Precision
+        </footer>
+    </main>
+
+    <script>
+        // --- DATA ENGINE ---
+        const categories = [
+            { id: "all", name: "All Weapons", icon: "fa-layer-group" },
+            { id: "ai", name: "AI Assistants", icon: "fa-brain" },
+            { id: "web", name: "Web & Hosting", icon: "fa-globe" },
+            { id: "dev", name: "Dev Armory", icon: "fa-code" },
+            { id: "design", name: "Design Studio", icon: "fa-pen-nib" },
+            { id: "writing", name: "Writing Hub", icon: "fa-keyboard" },
+            { id: "pdf", name: "PDF Forge", icon: "fa-file-pdf" },
+            { id: "prod", name: "Productivity", icon: "fa-bolt" }
+        ];
+
+        const toolsData = [
+            // AI Assistants
+            { name: "ChatGPT", cat: "ai", desc: "The ultimate conversational AI for logic, code, and planning.", link: "https://chatgpt.com", icon: "fa-message", badge: "Essential" },
+            { name: "Claude", cat: "ai", desc: "Sophisticated AI with high-end reasoning and massive context.", link: "https://claude.ai", icon: "fa-cube", badge: "Pro" },
+            { name: "Gemini", cat: "ai", desc: "Google's ultra-fast AI with real-time web access.", link: "https://gemini.google.com", icon: "fa-sparkles" },
+            { name: "Perplexity", cat: "ai", desc: "AI-powered search engine that cites every source instantly.", link: "https://perplexity.ai", icon: "fa-magnifying-glass" },
+            { name: "HuggingChat", cat: "ai", desc: "Access open-source models like Llama 3 completely free.", link: "https://huggingface.co/chat/", icon: "fa-robot" },
+
+            // Web & Hosting 
+            { name: "Vercel", cat: "web", desc: "The gold standard for hosting React and Next.js applications.", link: "https://vercel.com", icon: "fa-caret-up", badge: "Host" },
+            { name: "Supabase", cat: "web", desc: "The open-source Firebase alternative. Free Postgres database.", link: "https://supabase.com", icon: "fa-database" },
+            { name: "Cloudflare", cat: "web", desc: "DNS, CDN, and security. The backbone of the modern web.", link: "https://cloudflare.com", icon: "fa-cloud" },
+            { name: "Netlify", cat: "web", desc: "Instant deployment and hosting for your frontend web projects.", link: "https://netlify.com", icon: "fa-box" },
+            { name: "PageSpeed", cat: "web", desc: "Analyze your website's performance and core web vitals.", link: "https://pagespeed.web.dev/", icon: "fa-gauge-high" },
+            
+            // Dev Armory
+            { name: "Cursor", cat: "dev", desc: "The AI code editor that writes entire features for you.", link: "https://cursor.sh", icon: "fa-terminal", badge: "Hot" },
+            { name: "Lovable", cat: "dev", desc: "Build full-stack web apps using just English text prompts.", link: "https://lovable.dev", icon: "fa-wand-magic-sparkles" },
+            { name: "Tailwind Play", cat: "dev", desc: "An advanced online playground for Tailwind CSS.", link: "https://play.tailwindcss.com/", icon: "fa-wind" },
+            { name: "Hoppscotch", cat: "dev", desc: "Open-source API development ecosystem. Postman alternative.", link: "https://hoppscotch.io/", icon: "fa-satellite-dish" },
+            { name: "CodePen", cat: "dev", desc: "Build, test, and discover frontend code snippets.", link: "https://codepen.io", icon: "fa-codepen" },
+
+            // Design Studio
+            { name: "Figma", cat: "design", desc: "The industry standard tool for UI/UX design and prototyping.", link: "https://figma.com", icon: "fa-vector-square", badge: "Essential" },
+            { name: "Ideogram", cat: "design", desc: "Best AI image generator specifically for typography.", link: "https://ideogram.ai", icon: "fa-image" },
+            { name: "Leonardo.ai", cat: "design", desc: "Professional-grade AI image generation and deep editing.", link: "https://leonardo.ai", icon: "fa-eye" },
+            { name: "Coolors", cat: "design", desc: "The super fast color palettes generator for designers.", link: "https://coolors.co", icon: "fa-palette" },
+            { name: "Remove.bg", cat: "design", desc: "Instant AI background removal for any photograph.", link: "https://remove.bg", icon: "fa-eraser" },
+
+            // Writing Hub
+            { name: "Goblin.tools", cat: "writing", desc: "Change the tone of your text to sound more professional.", link: "https://goblin.tools", icon: "fa-hat-wizard" },
+            { name: "Quillbot", cat: "writing", desc: "Paraphrase and rewrite text to make it sound perfect.", link: "https://quillbot.com", icon: "fa-feather" },
+            { name: "DeepL", cat: "writing", desc: "The world's most highly accurate AI translation tool.", link: "https://deepl.com", icon: "fa-language" },
+            
+            // PDF Forge
+            { name: "PDF24", cat: "pdf", desc: "Totally free, unlimited offline/online PDF tools.", link: "https://tools.pdf24.org", icon: "fa-file-lines" },
+            { name: "ILovePDF", cat: "pdf", desc: "Merge, split, compress, and convert PDFs in seconds.", link: "https://ilovepdf.com", icon: "fa-file-pdf" },
+
+            // Productivity
+            { name: "Notion", cat: "prod", desc: "The all-in-one workspace for notes, tasks, and wikis.", link: "https://notion.so", icon: "fa-book-open" },
+            { name: "Pomofocus", cat: "prod", desc: "Customizable Pomodoro timer to boost deep work sessions.", link: "https://pomofocus.io", icon: "fa-clock" }
+        ];
+
+        // --- DOM ELEMENTS & STATE ---
+        const grid = document.getElementById('toolsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const searchInput = document.getElementById('searchInput');
+        const navContainer = document.getElementById('navContainer');
+        let currentFilter = 'all';
+
+        // --- RENDER SIDEBAR ---
+        categories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = `w-full flex items-center space-x-3 px-4 py-3 rounded-xl border border-transparent text-sm font-medium transition-all text-zinc-400 hover:text-white hover:bg-white/5 ${cat.id === 'all' ? 'active-tab' : ''}`;
+            btn.innerHTML = `<i class="fa-solid ${cat.icon} w-5 text-center"></i> <span>${cat.name}</span>`;
+            btn.onclick = () => {
+                document.querySelectorAll('#navContainer button').forEach(b => b.classList.remove('active-tab'));
+                btn.classList.add('active-tab');
+                currentFilter = cat.id;
+                renderCards();
+                if(window.innerWidth < 768) document.getElementById('sidebar').classList.add('-translate-x-full');
+            };
+            navContainer.appendChild(btn);
+        });
+
+        // --- SPOTLIGHT HOVER EFFECT ---
+        grid.onmousemove = e => {
+            for(const card of document.getElementsByClassName("tool-card")) {
+                const rect = card.getBoundingClientRect(),
+                      x = e.clientX - rect.left,
+                      y = e.clientY - rect.top;
+                card.style.setProperty("--mouse-x", `${x}px`);
+                card.style.setProperty("--mouse-y", `${y}px`);
+            }
+        }
+
+        // --- RENDER CARDS ---
+        function renderCards() {
+            grid.innerHTML = '';
+            const term = searchInput.value.toLowerCase();
+            const filtered = toolsData.filter(t => {
+                const matchSearch = t.name.toLowerCase().includes(term) || t.desc.toLowerCase().includes(term);
+                const matchCat = currentFilter === 'all' || t.cat === currentFilter;
+                return matchSearch && matchCat;
+            });
+
+            if(filtered.length === 0) {
+                grid.style.display = 'none';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.style.display = 'grid';
+            emptyState.classList.add('hidden');
+
+            filtered.forEach((tool, i) => {
+                const cardWrapper = document.createElement('div');
+                cardWrapper.className = "h-[190px] animate-fade-in";
+                cardWrapper.style.animationDelay = `${(i % 10) * 40}ms`;
+
+                const badgeHtml = tool.badge ? `<span class="px-2.5 py-1 rounded text-[9px] font-bold uppercase tracking-wider border border-cyan-500/30 text-cyan-400 bg-cyan-500/10">${tool.badge}</span>` : '';
+
+                cardWrapper.innerHTML = `
+                    <a href="${tool.link}" target="_blank" class="tool-card h-full block group cursor-pointer">
+                        <div class="card-content">
+                            <div class="flex justify-between items-start mb-5">
+                                <div class="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500/50 group-hover:bg-cyan-500/10 transition-colors shadow-inner">
+                                    <i class="fa-solid ${tool.icon} text-xl text-zinc-400 group-hover:text-cyan-400 transition-colors"></i>
+                                </div>
+                                ${badgeHtml}
+                            </div>
+                            <h4 class="text-lg font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors tracking-tight">${tool.name}</h4>
+                            <p class="text-sm text-zinc-400 leading-relaxed line-clamp-2">${tool.desc}</p>
+                        </div>
+                    </a>
+                `;
+                grid.appendChild(cardWrapper);
+            });
+        }
+
+        // --- SEARCH SHORTCUT & LISTENER ---
+        searchInput.addEventListener('input', renderCards);
+        document.addEventListener('keydown', e => {
+            if (e.key === '/' && document.activeElement !== searchInput) {
+                e.preventDefault();
+                searchInput.focus();
+            }
+        });
+
+        // Mobile Menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+        });
+
+        // Init
+        renderCards();
+    </script>
+</body>
+</html>
